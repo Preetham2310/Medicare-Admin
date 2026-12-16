@@ -1,0 +1,200 @@
+body {
+    margin: 0;
+    background-color: #ffffff;
+}
+
+#root {
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+.dashboard-container {
+    min-height: calc(100vh - 75px);
+    padding: 30px;
+    background-color: #ffffff;
+    color: #1f2937;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.dashboard-container h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 8px;
+}
+
+.dashboard-container > p {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        padding: 18px;
+    }
+}
+
+
+/* Search Patient Details Section */
+.patient-search-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 22px 25px;
+    margin: 25px 0;
+}
+
+.patient-search-link h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 8px;
+}
+
+.patient-search-link p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.patient-search-link button {
+    width: auto;
+    padding: 11px 18px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.patient-search-link button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Delete Confirmation Modal */
+
+.delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1100;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.delete-modal h2 {
+    margin: 0 0 12px;
+    color: #1e293b;
+    font-size: 21px;
+}
+
+.delete-modal p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.delete-cancel-btn,
+.delete-confirm-btn {
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-cancel-btn {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.delete-confirm-btn {
+    background: #dc2626;
+    color: white;
+    border: 1px solid #dc2626;
+}
+
+/* Success Toast Notification */
+
+.success-toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #166534;
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    animation: toastSlideIn 0.3s ease;
+}
+
+.success-toast span {
+    font-size: 18px;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .success-toast {
+        left: 15px;
+        right: 15px;
+        top: 15px;
+        justify-content: center;
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .patient-search-link {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .patient-search-link button {
+        width: 100%;
+    }
+}

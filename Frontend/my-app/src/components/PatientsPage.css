@@ -1,0 +1,231 @@
+
+.patients-page {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Page Heading */
+.patients-heading h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: #1f2937;
+}
+
+.patients-heading p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* Search and Filters */
+.patient-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    margin: 25px 0 15px;
+}
+
+.patient-filters input,
+.patient-filters select {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 0 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patient-filters input::placeholder {
+    color: #9ca3af;
+}
+
+.patient-filters input:focus,
+.patient-filters select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Reset Filter Button */
+.reset-filter-btn {
+    height: 45px;
+    padding: 0 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.reset-filter-btn:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+/* Patient Count */
+.patient-count {
+    margin: 0 0 12px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* Table Container */
+.patients-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+/* Patients Table */
+.patients-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+    text-align: left;
+}
+
+.patients-table th,
+.patients-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.patients-table th {
+    background: #f9fafb;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.patients-table td {
+    color: #374151;
+}
+
+.patients-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.patients-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Patient Status */
+.patient-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.patient-status.admitted {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.patient-status.discharged {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+/* No Patients Found */
+.no-patients {
+    text-align: center;
+    padding: 30px !important;
+    color: #9ca3af !important;
+}
+/* Patient Actions */
+.patient-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-patient-btn,
+.delete-patient-btn {
+    width: auto;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.edit-patient-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.edit-patient-btn:hover {
+    background-color: #dbeafe;
+}
+
+.delete-patient-btn {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.delete-patient-btn:hover {
+    background-color: #fee2e2;
+}
+/* Tablet Responsive */
+@media (max-width: 1000px) {
+    .patient-filters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .patient-filters input {
+        grid-column: span 2;
+    }
+
+    .reset-filter-btn {
+        width: fit-content;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+    .patients-heading h1 {
+        font-size: 24px;
+    }
+
+    .patient-filters {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 20px 0 15px;
+    }
+
+    .patient-filters input {
+        grid-column: auto;
+    }
+
+    .patient-filters input,
+    .patient-filters select {
+        height: 44px;
+        font-size: 13px;
+    }
+
+    .reset-filter-btn {
+        width: 100%;
+    }
+
+    .patients-table th,
+    .patients-table td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
