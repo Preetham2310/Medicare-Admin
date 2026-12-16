@@ -8,6 +8,8 @@ import PatientsPage from "./components/PatientsPage";
 import AddPatient from "./components/AddPatient";
 
 import "./App.css";
+const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 function App() {
     const [activeTab, setActiveTab] = useState("dashboard");
@@ -46,8 +48,8 @@ function App() {
                 setLoading(true);
                 setError("");
 
-                const response = await fetch(
-                    "http://127.0.0.1:8000/api/patients/"
+                const response = await fetch(`${API_BASE_URL}/api/patients/`
+                    
                 );
 
                 if (!response.ok) {
@@ -82,7 +84,7 @@ function App() {
     const handleAddPatient = async (patientData) => {
         try {
             const response = await fetch(
-                "http://127.0.0.1:8000/api/patients/",
+                `${API_BASE_URL}/api/patients/`,
                 {
                   method: "POST",
                   headers: {
@@ -140,8 +142,8 @@ function App() {
     
     const handleUpdatePatient = async (updatedPatient) => {
       try {
-          const response = await fetch(
-              `http://127.0.0.1:8000/api/patients/${updatedPatient.id}/`,
+          const response = await fetch(`${API_BASE_URL}/api/patients/${updatedPatient.id}/`
+              ,
               {
                 method: "PUT",
                 headers: {
@@ -205,7 +207,7 @@ const confirmDeletePatient = async () => {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:8000/api/patients/${deletingPatient.id}/`,
+            `${API_BASE_URL}/api/patients/${deletingPatient.id}/`,
             {
                 method: "DELETE",
             }
